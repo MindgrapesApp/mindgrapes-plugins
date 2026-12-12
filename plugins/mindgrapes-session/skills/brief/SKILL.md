@@ -115,6 +115,11 @@ Wait for the answer. Under `--auto`, skip the wait and capture all survivors.
 
 ### Step 7: Capture
 
+Before capturing, check each approved candidate against the identifier rule in
+`references/writing-captures.md`: no file names, paths, functions, env vars, line numbers or
+ticket ids. Rewrite a candidate that fails it. Under `--auto` there is no one to approve a
+rewrite, so drop any candidate that still fails the rule and say so in the report.
+
 For each approved candidate call `capture_thought` with:
 
 - `content` — the standalone statement

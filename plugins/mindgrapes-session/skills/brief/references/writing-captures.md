@@ -25,8 +25,9 @@ Good:
 1. **Name the subject.** "Mind Grapes' entity graph", not "the graph". "Postgres recursive
    CTEs", not "the query".
 2. **One idea per capture.** Two ideas in one statement retrieve badly for both. Split them.
-3. **Include the evidence.** The measurement, the error, the observed behaviour. A claim
-   without evidence reads as an assertion later and cannot be re-evaluated.
+3. **Include the evidence.** A measurement or an observed behaviour, described in words. Not
+   a pasted error string or stack trace. A claim without evidence reads as an assertion later
+   and cannot be re-evaluated.
 4. **State it as a durable fact, not as news.** Not "today we discovered X". Just X, plus how
    it came to be known.
 5. **Keep dates out of the prose** unless the timing is the point. The capture is timestamped
@@ -34,6 +35,27 @@ Good:
 6. **No markdown structure.** Prose sentences. Headers and bullet lists inside a capture
    fragment badly under embedding.
 7. **Two to four sentences.** Long enough to stand alone, short enough to stay one idea.
+8. **Every proper noun becomes an entity.** Never name files, paths, functions, env vars, line
+   numbers or ticket ids. Describe them, or drop them. Name products, people, organisations and
+   techniques; those are the entities worth having.
+
+## The identifier test
+
+The server turns every proper noun in a capture into an entity that someone later has to
+review. Code identifiers make junk entities that mean nothing outside the repo.
+
+Bad:
+
+> Fixed the 403 in upload_view.py line 88: save_photo() read STORAGE_BUCKET from
+> config/dev.yaml instead of config/prod.yaml (TICKET-482).
+
+Five identifiers, five junk entities, and the durable lesson is buried.
+
+Good:
+
+> Acme's photo sharing failed with permission errors in production because the upload code
+> read the development storage bucket name. Keeping each environment's storage settings in one
+> place, checked at startup, prevents this class of failure.
 
 ## People
 
